@@ -1,0 +1,4 @@
+FirstName,LastName,Department,Title,Manager,OU,Groups
+Asha,Patel,Finance,Analyst,priya.sharma,"OU=Users,OU=Mumbai,DC=example,DC=local","Finance-RW;VPN-Users;Office365-E3"
+Rohan,Mehta,IT,Systems Administrator,deepak,"OU=Users,OU=Mumbai,DC=example,DC=local","IT-Admins;VPN-Users;Office365-E3"
+Sara,Khan,HR,Coordinator,anita.rao,"OU=Users,OU=Mumbai,DC=example,DC=local","HR-RW;VPN-Users;Office365-E1"

@@ -1,0 +1,19 @@
+{
+  "Paths": [
+    {
+      "Path": "C:\\ERP\\Logs",
+      "ArchiveAfterDays": 7,
+      "DeleteAfterDays": 90
+    },
+    {
+      "Path": "C:\\inetpub\\logs\\LogFiles\\W3SVC1",
+      "ArchiveAfterDays": 14,
+      "DeleteAfterDays": 180
+    },
+    {
+      "Path": "D:\\Applications\\AppLogs",
+      "ArchiveAfterDays": 7,
+      "DeleteAfterDays": 60
+    }
+  ]
+}

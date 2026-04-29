@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>IT Automation Report</title>
+</head>
+<body style="font-family: Arial, Helvetica, sans-serif; background:#f6f8fa; margin:0; padding:24px;">
+  <div style="max-width:680px; margin:0 auto; background:#ffffff; border:1px solid #e1e4e8; border-radius:8px; overflow:hidden;">
+
+    <div style="background:#1f3864; color:#ffffff; padding:20px 24px;">
+      <h1 style="margin:0; font-size:20px;">IT Automation — Daily Report</h1>
+      <p style="margin:4px 0 0; font-size:13px; color:#cfd8e3;">Automated message — do not reply.</p>
+    </div>
+
+    <div style="padding:24px;">
+      <p>Hello team,</p>
+      <p>Attached is today's automated report. Please review and act on any items flagged as <strong style="color:#bf8f00;">WARN</strong> or <strong style="color:#c62828;">CRITICAL</strong>.</p>
+
+      <table style="width:100%; border-collapse:collapse; margin:16px 0;">
+        <tr>
+          <td style="padding:8px 12px; background:#f2f2f2; font-weight:bold; width:30%;">Generated</td>
+          <td style="padding:8px 12px;">{{ generated_at }}</td>
+        </tr>
+        <tr>
+          <td style="padding:8px 12px; background:#f2f2f2; font-weight:bold;">Source</td>
+          <td style="padding:8px 12px;">{{ source }}</td>
+        </tr>
+        <tr>
+          <td style="padding:8px 12px; background:#f2f2f2; font-weight:bold;">Summary</td>
+          <td style="padding:8px 12px;">{{ summary }}</td>
+        </tr>
+      </table>
+
+      <p style="font-size:13px; color:#586069;">
+        For questions or escalations, contact the IT helpdesk.
+      </p>
+    </div>
+
+    <div style="background:#fafbfc; border-top:1px solid #e1e4e8; padding:12px 24px; font-size:12px; color:#6a737d;">
+      Mayfair Housing — IT Automation Scripts
+    </div>
+  </div>
+</body>
+</html>

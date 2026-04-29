@@ -1,0 +1,46 @@
+# Configuration files with secrets
+config.yaml
+config.psd1
+*.secret
+*.env
+.env
+
+# Logs
+logs/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+.venv/
+*.egg-info/
+
+# PowerShell
+*.ps1xml.bak
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Backups & temp
+*.bak
+*.tmp
+backup/
+tmp/
+
+# Output / reports (may contain sensitive data)
+reports/
+exports/
+*.csv.local

@@ -1,0 +1,7 @@
+ComputerName,ServiceName,Critical
+app01.example.local,W3SVC,Yes
+app01.example.local,MSSQLSERVER,Yes
+db01.example.local,MSSQLSERVER,Yes
+db01.example.local,SQLSERVERAGENT,Yes
+file01.example.local,LanmanServer,Yes
+print01.example.local,Spooler,No

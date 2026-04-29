@@ -1,0 +1,53 @@
+name: Bug Report
+description: Report a problem with an existing script
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: script
+    attributes:
+      label: Affected script
+      placeholder: scripts/system-health/disk_health_check.py
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What were you trying to do, and what went wrong?
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Provide the exact command and (sanitized) config used.
+      placeholder: |
+        1. Configured config.yaml with...
+        2. Ran: python scripts/...
+        3. Got error...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python/PowerShell version, key dependency versions.
+      placeholder: |
+        OS: Ubuntu 22.04
+        Python: 3.11.6
+        Paramiko: 3.4.0
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log output
+      render: shell

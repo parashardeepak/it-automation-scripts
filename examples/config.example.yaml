@@ -1,0 +1,116 @@
+# =====================================================================
+#  IT Automation Scripts - Example configuration
+#  Copy to config.yaml and fill in real values. Never commit config.yaml.
+# =====================================================================
+
+log_dir: ./logs
+output_dir: ./reports
+
+# ---------------------------------------------------------------------
+# Disk health monitoring
+# ---------------------------------------------------------------------
+disk_health:
+  hosts:
+    - name: app01.example.local
+      type: linux
+      user: itadmin
+      key_path: ~/.ssh/id_ed25519
+    - name: db01.example.local
+      type: linux
+      user: itadmin
+      key_path: ~/.ssh/id_ed25519
+
+# ---------------------------------------------------------------------
+# Backup verification
+# ---------------------------------------------------------------------
+backup_verification:
+  manifest: ./backup_manifest.yaml   # optional; map of name -> sha256
+  targets:
+    - name: erp_db
+      path: /backups/erp/
+      expected_within_hours: 24
+      min_size_mb: 100
+    - name: file_server
+      path: /backups/files/latest.tar.gz
+      expected_within_hours: 24
+      min_size_mb: 500
+
+# ---------------------------------------------------------------------
+# Audit log collector
+# ---------------------------------------------------------------------
+audit_collector:
+  archive: ./audit-archive
+  devices:
+    - name: core-sw01
+      device_type: cisco_ios
+      host: 10.0.0.1
+      username: itadmin
+      password: ${SWITCH_PASSWORD}      # use env-var in shell, then envsubst
+      enable: ${SWITCH_ENABLE}
+      command: show logging
+    - name: edge-fw01
+      device_type: paloalto_panos
+      host: 10.0.0.2
+      username: itadmin
+      password: ${FW_PASSWORD}
+      command: show log system
+
+# ---------------------------------------------------------------------
+# Network inventory / asset discovery
+# ---------------------------------------------------------------------
+network_inventory:
+  subnets:
+    - 10.0.0.0/24
+    - 10.0.10.0/24
+    - 192.168.50.0/24
+
+# ---------------------------------------------------------------------
+# Cisco / network-device config backup
+# ---------------------------------------------------------------------
+config_backup:
+  archive: ./config-archive
+  devices:
+    - name: core-sw01
+      device_type: cisco_ios
+      host: 10.0.0.1
+      username: itadmin
+      password: ${SWITCH_PASSWORD}
+      enable:   ${SWITCH_ENABLE}
+    - name: dc-rtr01
+      device_type: cisco_xe
+      host: 10.0.0.254
+      username: itadmin
+      key_file: ~/.ssh/id_ed25519
+
+# ---------------------------------------------------------------------
+# Database backup runner
+# ---------------------------------------------------------------------
+db_backup:
+  output_dir: /backups/databases
+  retention_days: 14
+  targets:
+    - name: erp_prod
+      engine: mssql
+      host: db01.example.local
+      user: backup_user
+      password: ${ERP_DB_PASSWORD}
+      database: ERP_PROD
+    - name: webapp
+      engine: postgres
+      host: db02.example.local
+      port: 5432
+      user: backup_user
+      password: ${WEBAPP_DB_PASSWORD}
+      database: webapp
+
+# ---------------------------------------------------------------------
+# Database integrity checks
+# ---------------------------------------------------------------------
+db_integrity:
+  targets:
+    - name: erp_prod
+      engine: mssql
+      host: db01.example.local
+      user: backup_user
+      password: ${ERP_DB_PASSWORD}
+      database: ERP_PROD
